@@ -1,0 +1,8 @@
+[package]
+name = "contractsitc_onchain_resume"
+edition = "2024"
+
+[dependencies]
+
+[addresses]
+contractsitc_onchain_resume = "0x0"
