@@ -40,7 +40,7 @@ function getFallbackAvatar(title: string, student: string) {
   return { colors: colors[index], initials };
 }
 
-export function AdminPanel({ displayName }: { displayName?: string }) {
+export function AdminPanel() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState({
     student_id: '',
@@ -66,7 +66,7 @@ export function AdminPanel({ displayName }: { displayName?: string }) {
   const hasValidPinataJwt = !!pinataJwt && pinataJwt !== 'your_pinata_jwt_here';
   const hasValidPackageId = !!packageId && packageId !== '0xYOUR_PACKAGE_ID_HERE';
 
-  const { approvals, jobs, refresh } = useOnChainModel(hasValidPackageId ? packageId : undefined);
+  const { approvals, refresh } = useOnChainModel(hasValidPackageId ? packageId : undefined);
 
   const chainHistory = useMemo<ApprovalHistoryItem[]>(
     () =>
@@ -163,8 +163,6 @@ export function AdminPanel({ displayName }: { displayName?: string }) {
   }, [recentDateFilter, visibleHistory]);
 
   const recentList = showAllRecent ? filteredRecentHistory : filteredRecentHistory.slice(0, 3);
-
-  const openExplorer = (item: ApprovalHistoryItem) => item.publicUrl || (item.objectId ? `https://suiscan.xyz/testnet/object/${item.objectId}` : undefined);
 
   const handleUpload = async () => {
     if (!file) return null;
