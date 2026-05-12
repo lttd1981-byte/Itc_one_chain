@@ -104,7 +104,7 @@ function MainApp() {
         label: 'ADMIN',
         displayName: 'Hệ thống Admin',
         badgeClass: 'border border-[#00d1ff]/35 bg-[#00d1ff]/15 text-[11px] text-[#00d1ff]',
-        PanelComponent: () => <AdminPanel displayName="Hệ thống Admin" />,
+        PanelComponent: () => <AdminPanel />,
       };
     }
 
